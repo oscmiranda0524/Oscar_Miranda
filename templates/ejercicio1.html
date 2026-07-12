@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Ejercicio 1</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/estilos.css') }}"
+    >
+</head>
+
+<body>
+
+    <main class="contenedor">
+
+        <section class="tarjeta">
+
+            <h1>Ejercicio 1</h1>
+
+            <p class="descripcion">
+                Ingresa tres notas entre 10 y 70 y el porcentaje
+                de asistencia entre 0 y 100.
+            </p>
+
+            <form method="POST" class="formulario">
+
+                <div class="grupo-formulario">
+                    <label for="nota1">Nota 1</label>
+
+                    <input
+                        type="number"
+                        id="nota1"
+                        name="nota1"
+                        min="10"
+                        max="70"
+                        step="0.1"
+                        placeholder="Ejemplo: 55"
+                        required
+                    >
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="nota2">Nota 2</label>
+
+                    <input
+                        type="number"
+                        id="nota2"
+                        name="nota2"
+                        min="10"
+                        max="70"
+                        step="0.1"
+                        placeholder="Ejemplo: 60"
+                        required
+                    >
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="nota3">Nota 3</label>
+
+                    <input
+                        type="number"
+                        id="nota3"
+                        name="nota3"
+                        min="10"
+                        max="70"
+                        step="0.1"
+                        placeholder="Ejemplo: 45"
+                        required
+                    >
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="asistencia">
+                        Asistencia (%)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="asistencia"
+                        name="asistencia"
+                        min="0"
+                        max="100"
+                        step="0.1"
+                        placeholder="Ejemplo: 80"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="boton">
+                    Enviar
+                </button>
+
+            </form>
+
+            {% if error %}
+
+                <div class="mensaje error">
+                    {{ error }}
+                </div>
+
+            {% endif %}
+
+            {% if resultado %}
+
+                <div
+                    class="resultado
+                    {% if resultado.estado == 'Aprobado' %}
+                        aprobado
+                    {% else %}
+                        reprobado
+                    {% endif %}"
+                >
+
+                    <h2>Resultado</h2>
+
+                    <p>
+                        <strong>Promedio:</strong>
+                        {{ resultado.promedio }}
+                    </p>
+
+                    <p>
+                        <strong>Asistencia:</strong>
+                        {{ resultado.asistencia }}%
+                    </p>
+
+                    <p>
+                        <strong>Estado:</strong>
+                        {{ resultado.estado }}
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+            <a
+                href="{{ url_for('inicio') }}"
+                class="boton boton-secundario"
+            >
+                Volver al menú
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

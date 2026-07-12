@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Ejercicio 2</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/estilos.css') }}"
+    >
+</head>
+
+<body>
+
+    <main class="contenedor">
+
+        <section class="tarjeta">
+
+            <h1>Ejercicio 2</h1>
+
+            <p class="descripcion">
+                Ingresa tres nombres diferentes. El sistema mostrará
+                el nombre que tenga más caracteres.
+            </p>
+
+            <form method="POST" class="formulario">
+
+                <div class="grupo-formulario">
+                    <label for="nombre1">Nombre 1</label>
+
+                    <input
+                        type="text"
+                        id="nombre1"
+                        name="nombre1"
+                        placeholder="Ejemplo: Ana"
+                        minlength="2"
+                        maxlength="60"
+                        required
+                    >
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="nombre2">Nombre 2</label>
+
+                    <input
+                        type="text"
+                        id="nombre2"
+                        name="nombre2"
+                        placeholder="Ejemplo: Carolina"
+                        minlength="2"
+                        maxlength="60"
+                        required
+                    >
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="nombre3">Nombre 3</label>
+
+                    <input
+                        type="text"
+                        id="nombre3"
+                        name="nombre3"
+                        placeholder="Ejemplo: Pedro"
+                        minlength="2"
+                        maxlength="60"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="boton">
+                    Enviar
+                </button>
+
+            </form>
+
+            {% if error %}
+
+                <div class="mensaje error">
+                    {{ error }}
+                </div>
+
+            {% endif %}
+
+            {% if resultado %}
+
+                <div class="resultado nombre-largo">
+
+                    <h2>Resultado</h2>
+
+                    <p>
+                        El nombre con más caracteres es:
+                    </p>
+
+                    <p class="nombre-destacado">
+                        {{ resultado.nombre }}
+                    </p>
+
+                    <p>
+                        <strong>Cantidad de caracteres:</strong>
+                        {{ resultado.cantidad }}
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+            <a
+                href="{{ url_for('inicio') }}"
+                class="boton boton-secundario"
+            >
+                Volver al menú
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
