@@ -1,0 +1,8 @@
+Nombre del estudiante: Oscar Miranda
+
+Asignatura: Programación Web
+
+Actividad: Desarrollo de una aplicación con Flask
+
+Repositorio GitHub:
+https://github.com/oscmiranda0524/Oscar_Miranda
